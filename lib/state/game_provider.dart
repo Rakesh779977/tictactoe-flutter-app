@@ -51,7 +51,9 @@ class GameProvider extends ChangeNotifier {
   }
 
   void restartGame() {
-    _gameState = GameState();
+    // Winner of the previous game starts the next game. Default to X on draw/no winner.
+    final Player nextStartingPlayer = _gameState.winner ?? Player.x;
+    _gameState = GameState(currentPlayer: nextStartingPlayer);
     notifyListeners();
   }
 
